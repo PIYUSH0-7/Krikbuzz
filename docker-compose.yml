@@ -1,0 +1,38 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api-1:
+    build:
+      context: ./apps/api
+    environment:
+      PORT: "4000"
+      REDIS_URL: "redis://redis:6379"
+      SQLITE_PATH: "/data/krikbuzz.db"
+      SIMULATOR_INTERVAL_MS: "2500"
+    ports:
+      - "4000:4000"
+    volumes:
+      - krikbuzz_data:/data
+    depends_on:
+      - redis
+
+  api-2:
+    build:
+      context: ./apps/api
+    environment:
+      PORT: "4001"
+      REDIS_URL: "redis://redis:6379"
+      SQLITE_PATH: "/data/krikbuzz.db"
+      SIMULATOR_INTERVAL_MS: "0"
+    ports:
+      - "4001:4001"
+    volumes:
+      - krikbuzz_data:/data
+    depends_on:
+      - redis
+
+volumes:
+  krikbuzz_data:

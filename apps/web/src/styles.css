@@ -1,0 +1,300 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --card-border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #059669;
+  --accent-dark: #047857;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --info: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 14px 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.status-live { background: #d1fae5; color: #065f46; }
+.status-offline { background: #fee2e2; color: #991b1b; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.scoreboard {
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+  border-color: #a7f3d0;
+}
+
+.score-main {
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin: 4px 0;
+  color: #064e3b;
+}
+
+.score-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #065f46;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.this-over {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.over-dot {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+.over-dot.badge-wicket { background: var(--danger); color: #fff; border-color: var(--danger); }
+.over-dot.badge-six { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+.over-dot.badge-four { background: var(--info); color: #fff; border-color: var(--info); }
+.over-dot.badge-extra { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+
+.manhattan-wrap {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #a7f3d0;
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+}
+.score-table th,
+.score-table td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--card-border);
+}
+.score-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.score-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wicket-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dc2626;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+  z-index: 50;
+}
+
+.tab {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 9px 6px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.btn-ghost {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+}
+.btn-ghost:hover { background: #f1f5f9; color: #0f172a; }
+
+.input {
+  width: 100%;
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+.input:focus {
+  outline: 2px solid #a7f3d0;
+  border-color: var(--accent);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ball-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+.ball-item:last-child { border-bottom: none; }
+
+.ball-badge {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.badge-wicket { background: var(--danger); color: #fff; }
+.badge-six { background: #7c3aed; color: #fff; }
+.badge-four { background: var(--info); color: #fff; }
+.badge-extra { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+.muted { color: var(--muted); font-size: 0.82rem; }
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+.ok-banner {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.chip {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.chip:hover {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.9rem;
+}
+.chat-list {
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+.chat-msg {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.88rem;
+}
