@@ -1,14 +1,20 @@
 import { computeScorecard } from './scorecard.js';
 import type { BallEvent, Match, Scorecard } from './types.js';
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-2.0-flash';
+function getGeminiApiKey(): string | undefined {
+  return process.env.GEMINI_API_KEY?.trim() || undefined;
+}
+
+function getGeminiModel(): string {
+  return process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
+}
 
 async function callGemini(systemInstruction: string, userPrompt: string): Promise<string | null> {
-  if (!GEMINI_API_KEY) return null;
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) return null;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
-    GEMINI_API_KEY
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${getGeminiModel()}:generateContent?key=${encodeURIComponent(
+    apiKey
   )}`;
 
   try {
@@ -46,7 +52,7 @@ export async function generateBallCommentary(
   scorecard: Scorecard
 ): Promise<string> {
   const deterministic = buildDeterministicCommentary(ball, scorecard);
-  if (!GEMINI_API_KEY) return deterministic;
+  if (!getGeminiApiKey()) return deterministic;
 
   const context = {
     over: `${ball.over}.${ball.ballInOver}`,
@@ -145,7 +151,7 @@ export async function answerMatchQuestion(
     recentBalls: balls.slice(-6),
   };
 
-  if (GEMINI_API_KEY) {
+  if (getGeminiApiKey()) {
     const aiAnswer = await callGemini(
       [
         'You are Krikbuzz Live stats assistant.',
@@ -200,7 +206,7 @@ function answerDeterministically(
     };
   }
 
-  if (q.includes('run rate') || q.includes('rr')) {
+  if (q.includes('run rate') || /\brr\b/.test(q)) {
     return {
       answer: `${match.battingTeam}'s current run rate is ${sc.runRate} (${sc.runs}/${sc.wickets} in ${sc.overs} overs).`,
       grounded: true,

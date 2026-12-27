@@ -1,9 +1,11 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import http from 'node:http';
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
 import { z } from 'zod';
+import { getDb } from './db/index.js';
 import { seedDatabase } from './db/seed.js';
 import { computeScorecard } from './scorecard.js';
 import {
@@ -259,6 +261,40 @@ app.post('/api/matches/:id/chat', requireAuth, (req: AuthenticatedRequest, res) 
   });
 
   res.status(201).json({ message });
+});
+
+// --- Web Push Subscriptions (Bonus) ---
+const pushSubSchema = z.object({
+  endpoint: z.string().url(),
+  keys: z.object({
+    p256dh: z.string().min(1),
+    auth: z.string().min(1),
+  }),
+});
+
+app.get('/api/push/public-key', (_req, res) => {
+  res.json({ publicKey: process.env.VAPID_PUBLIC_KEY ?? null });
+});
+
+app.post('/api/push/subscribe', (req, res) => {
+  const parsed = pushSubSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid push subscription payload' });
+    return;
+  }
+
+  const db = getDb();
+  const id = crypto.randomUUID();
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO push_subscriptions (id, user_id, endpoint, p256dh, auth, created_at)
+    VALUES (?, NULL, ?, ?, ?, ?)
+    ON CONFLICT(endpoint) DO UPDATE SET
+      p256dh = excluded.p256dh,
+      auth = excluded.auth
+  `).run(id, parsed.data.endpoint, parsed.data.keys.p256dh, parsed.data.keys.auth, now);
+
+  res.status(201).json({ subscribed: true });
 });
 
 // --- AI: Ask the Match (Grounded Q&A) ---

@@ -50,6 +50,31 @@ npm run build:api    # TypeScript compilation check
 npm --workspace apps/web run build
 ```
 
+## Feature Status
+
+| Requirement | Status | Notes |
+|---|---|---|
+| M1 Auth & roles | Done | JWT signup/login, `fan` & `admin` enforced server-side (`401`/`403`) |
+| M2 Live feed & scorecard | Done | Sequenced deliveries, legal-ball overs, runs, wickets, run rate |
+| M3 Realtime WS & replay | Done | `/ws?matchId=<id>&since=<seq>`, ordered replay, 50-client `<1s` test |
+| M4 Predictions & leaderboard | Done | Lock on over start, unique per fan/over, 10/3 scoring |
+| M5 Fan chat | Done | Realtime, 5 msgs / 10s rate limit (`429`), abuse moderation (`422`) |
+| M6 AI commentary & Ask | Done | Async non-blocking commentary; grounded Q&A with deterministic fallback |
+| M7 Product quality | Done | Mobile-first React UI, loading/empty/error states, ARIA basics |
+| G1 Redis Pub/Sub scaling | Partial | Adapter implemented in `apps/api/src/pubsub.ts` (`docker-compose.yml` included) |
+| G2 Innings summary | Done | 3 grounded highlights broadcast on innings end |
+| Bonus: PWA / Push | Partial | Service worker & push subscribe endpoints implemented; `web-push` wicket sender pending |
+
+## AI Usage Log
+
+- Used AI coding assistance to scaffold the initial monorepo structure, TypeScript types, SQLite schema, Express/WebSocket contract tests, and documentation.
+- All business logic, scorecard math, replay deduplication, rate limiting, and RBAC enforcement are verified via automated tests (`npm run test:api`).
+- Gemini (`GEMINI_API_KEY`) is optional at runtime; deterministic data-only fallbacks are built into `apps/api/src/ai.ts`.
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, data model, replay flow, AI grounding strategy, and 100k-fan scaling trade-offs.
+
 ## Walkthrough Notes
 
 1. **Reconnect replay:** Clients connect with `/ws?matchId=demo&since=<lastSeq>`. The server buffers live arrivals while querying SQLite for `seq > since`, replays missed balls in ascending order, drains the buffer deduplicated by `seq`, then switches to live fan-out.
