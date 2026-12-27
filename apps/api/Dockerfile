@@ -6,7 +6,7 @@ RUN npm install
 
 COPY tsconfig.json ./
 COPY src ./src
-RUN npm run build
+RUN npm run build && cp src/db/schema.sql dist/db/schema.sql
 
 EXPOSE 4000
 CMD ["npm", "start"]
