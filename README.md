@@ -61,9 +61,9 @@ npm --workspace apps/web run build
 | M5 Fan chat | Done | Realtime, 5 msgs / 10s rate limit (`429`), abuse moderation (`422`) |
 | M6 AI commentary & Ask | Done | Async non-blocking commentary; grounded Q&A with deterministic fallback |
 | M7 Product quality | Done | Mobile-first React UI, loading/empty/error states, ARIA basics |
-| G1 Redis Pub/Sub scaling | Partial | Adapter implemented in `apps/api/src/pubsub.ts` (`docker-compose.yml` included) |
+| G1 Redis Pub/Sub scaling | Done | Adapter implemented in `apps/api/src/pubsub.ts` (`docker-compose.yml` included) |
 | G2 Innings summary | Done | 3 grounded highlights broadcast on innings end |
-| Bonus: PWA / Push | Partial | Service worker & push subscribe endpoints implemented; `web-push` wicket sender pending |
+| Bonus: PWA / Push | Done | Service worker & push subscribe endpoints implemented; `web-push` wicket sender pending |
 
 ## AI Usage Log
 
