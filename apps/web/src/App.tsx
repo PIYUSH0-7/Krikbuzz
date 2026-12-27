@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
+const WS_URL = (import.meta.env.VITE_WS_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
+
 interface User {
   id: string;
   email: string;
@@ -162,9 +165,9 @@ export default function App() {
     async function load() {
       try {
         const [mRes, lRes, cRes] = await Promise.all([
-          fetch('/api/matches'),
-          fetch(`/api/matches/${MATCH_ID}/leaderboard`),
-          fetch(`/api/matches/${MATCH_ID}/chat`),
+          fetch(`${API_BASE}/api/matches`),
+          fetch(`${API_BASE}/api/matches/${MATCH_ID}/leaderboard`),
+          fetch(`${API_BASE}/api/matches/${MATCH_ID}/chat`),
         ]);
         if (mRes.ok) {
           const data = await mRes.json();
@@ -199,7 +202,8 @@ export default function App() {
     function connect() {
       if (closed) return;
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const url = `${proto}//${window.location.host}/ws?matchId=${MATCH_ID}&since=${lastSeqRef.current}`;
+      const wsBase = WS_URL || `${proto}//${window.location.host}/ws`;
+      const url = `${wsBase}?matchId=${MATCH_ID}&since=${lastSeqRef.current}`;
       ws = new WebSocket(url);
 
       ws.onopen = () => {
@@ -274,7 +278,7 @@ export default function App() {
       authMode === 'signup'
         ? { name: authName.trim(), email: authEmail, password: authPassword }
         : { email: authEmail, password: authPassword };
-    const res = await fetch(endpoint, {
+    const res = await fetch(`${API_BASE}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -304,7 +308,7 @@ export default function App() {
       return;
     }
     const nextOver = match ? Math.floor(Number(match.scorecard.overs.split('.')[0])) + 1 : 1;
-    const res = await fetch(`/api/matches/${MATCH_ID}/predictions`, {
+    const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/predictions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -332,7 +336,7 @@ export default function App() {
       return;
     }
     if (!chatText.trim()) return;
-    const res = await fetch(`/api/matches/${MATCH_ID}/chat`, {
+    const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -354,7 +358,7 @@ export default function App() {
     setAsking(true);
     setAnswer('');
     try {
-      const res = await fetch(`/api/matches/${MATCH_ID}/ask`, {
+      const res = await fetch(`${API_BASE}/api/matches/${MATCH_ID}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: q }),
@@ -368,7 +372,7 @@ export default function App() {
 
   async function handleAdminSimulate() {
     if (!token) return;
-    await fetch(`/api/matches/${MATCH_ID}/simulate`, {
+    await fetch(`${API_BASE}/api/matches/${MATCH_ID}/simulate`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
     });
